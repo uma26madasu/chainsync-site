@@ -1,3 +1,5 @@
+import PilotResources from "@/components/PilotResources";
+import { trackConversion } from "@/lib/analytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
@@ -11,16 +13,25 @@ export default function Home() {
         <section className="cs-home-hero container">
           <div>
             <p className="cs-eyebrow">Seeking founding pilot partners</p>
-            <h1>
-              Your systems detect the problem.{" "}
-              <span>ChainSync coordinates what happens next.</span>
-            </h1>
+            <h1>When critical infrastructure fails, every minute matters.</h1>
             <p className="cs-intro">
-              Connect existing monitoring infrastructure with incident analysis,
-              response team coordination, and supporting documentation across
-              critical infrastructure operations.
+              ChainSync coordinates incident response, connects the right
+              stakeholders, tracks accountability and prepares incident
+              documentation through AI-powered automation. Built for healthcare
+              facilities and water utilities.
             </p>
-            <CTA />
+            <div className="cta-row">
+              <Link
+                className="cs-button"
+                href="/contact?intent=pilot"
+                onClick={() => trackConversion("homepage_pilot_cta_clicked")}
+              >
+                Apply for a Pilot
+              </Link>
+              <Link className="cs-button secondary" href="/walkthrough">
+                Explore Product Walkthrough
+              </Link>
+            </div>
             <Link className="cs-text-link" href="/partnerships">
               Explore Integration Partnerships
             </Link>
@@ -80,6 +91,19 @@ export default function Home() {
             ))}
           </div>
         </Section>
+        <Section title="Explore the product workflow">
+          <p>
+            See synthetic incident context, stakeholder coordination,
+            acknowledgement, escalation and documentation in the existing
+            illustrative walkthrough.
+          </p>
+          <Link className="cs-button" href="/walkthrough">
+            Explore Product Walkthrough
+          </Link>
+        </Section>
+        <Section title="Seven phases, from alert to closure">
+          <Lifecycle />
+        </Section>
         <Section title="Start with one operational workflow" dark>
           <div className="cs-grid">
             <article>
@@ -127,9 +151,7 @@ export default function Home() {
             </Link>
           </div>
         </Section>
-        <Section title="One incident, through to closure">
-          <Lifecycle />
-        </Section>
+
         <Section title="An evaluation grounded in your operations">
           <div className="cs-grid">
             <div>
@@ -158,6 +180,22 @@ export default function Home() {
               </Link>
             </aside>
           </div>
+        </Section>
+        <Section title="Sample pilot deliverables">
+          <PilotResources />
+        </Section>
+        <Section title="Trust and deployment readiness">
+          <p>
+            The core product runs locally. Cloud deployment and customer pilot
+            validation are upcoming milestones. Operational decisions and
+            generated documentation require human review.
+          </p>
+          <Link className="cs-text-link" href="/security">
+            Trust and Security
+          </Link>
+        </Section>
+        <Section title="Apply for a shadow-mode pilot">
+          <CTA pilot />
         </Section>
       </main>
       <Footer />

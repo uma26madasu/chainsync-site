@@ -75,4 +75,19 @@ export const seoPages: Record<string, { title: string; description: string }> =
       description:
         "Review ChainSync evaluation priorities and possible future directions. Availability and dates are not committed.",
     },
+    "/pilot-resources/impact-report": {
+      title: "Sample Incident Response Impact Report | ChainSync",
+      description:
+        "Illustrative pilot documentation with synthetic scenarios, evaluation criteria and required human review.",
+    },
+    "/pilot-resources/healthcare-closure": {
+      title: "Sample Healthcare Facility Incident Closure Pack | ChainSync",
+      description:
+        "Illustrative pilot documentation with synthetic scenarios, evaluation criteria and required human review.",
+    },
+    "/pilot-resources/water-closure": {
+      title: "Sample Water Utility Incident Closure Pack | ChainSync",
+      description:
+        "Illustrative pilot documentation with synthetic scenarios, evaluation criteria and required human review.",
+    },
   };

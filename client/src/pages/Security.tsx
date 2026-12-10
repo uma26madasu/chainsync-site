@@ -6,6 +6,30 @@ export default function Security() {
       title="Define the safeguards before the integration."
       intro="Critical infrastructure evaluations need clear boundaries. Security controls and deployment responsibilities must be verified for the actual environment before operational use."
     >
+      <Section title="Deployment status and decision boundaries">
+        <p>
+          The core product runs locally. Cloud deployment and customer pilot
+          validation are upcoming. Shadow mode evaluates proposed coordination
+          without replacing existing workflows or autonomously controlling
+          critical equipment. AI output is advisory; staff approve operational
+          actions and documentation.
+        </p>
+        <p>
+          The documented platform uses FastAPI, 17 specialized agents, BMS
+          integration capabilities and a seven-phase incident lifecycle. SMS,
+          email, Slack, Teams and PagerDuty are product communication channels;
+          delivery configuration, permissions and failure behavior must be
+          validated for each pilot.
+        </p>
+        <a href="/technology">Review architecture and integration details</a>
+        <p>
+          Agree data fields, processing destinations, retention periods,
+          deletion responsibilities and access controls before connecting.
+          Incident timelines should distinguish proposed actions, delivery
+          receipts, human acknowledgements, escalation and approval. This
+          website is not evidence of independently audited security controls.
+        </p>
+      </Section>
       <Section title="What we can state today">
         <p>
           ChainSync is early stage. This marketing repository includes an

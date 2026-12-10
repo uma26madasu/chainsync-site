@@ -18,6 +18,7 @@ export default function LeadForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const started = useRef(false);
   const feedback = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (success || error) feedback.current?.focus();
@@ -79,6 +80,12 @@ export default function LeadForm() {
     <form
       className="cs-card cs-lead-form"
       onSubmit={submit}
+      onFocus={() => {
+        if (intent === "pilot" && !started.current) {
+          started.current = true;
+          trackConversion("pilot_application_started");
+        }
+      }}
       aria-busy={loading}
     >
       <h2>{labels[intent]}</h2>
@@ -174,6 +181,26 @@ export default function LeadForm() {
         Operational challenge or inquiry <span>(optional)</span>
       </label>
       <textarea id="message" name="message" maxLength={2000} rows={4} />
+      {intent === "pilot" && (
+        <>
+          <label htmlFor="facilitySize">
+            Facility size or number of beds (optional)
+          </label>
+          <input id="facilitySize" name="facilitySize" maxLength={120} />
+          <label htmlFor="pilotTimeline">
+            Preferred pilot timeline (optional)
+          </label>
+          <input id="pilotTimeline" name="pilotTimeline" maxLength={160} />
+          <label htmlFor="additionalInfo">
+            Additional information (optional)
+          </label>
+          <textarea
+            id="additionalInfo"
+            name="additionalInfo"
+            maxLength={2000}
+          />
+        </>
+      )}
       <label htmlFor="country">
         Country <span>(optional)</span>
       </label>

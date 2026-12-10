@@ -85,7 +85,7 @@ export default async function handler(req: LeadRequest, res: ServerResponse) {
       partnership: "Partnership inquiry",
       general: "Business inquiry",
     }[lead.intent];
-    const formatted = `${subject}\n\nName: ${lead.name}\nWork email: ${lead.email}\nOrganization: ${lead.company}\nJob title: ${lead.jobTitle}\nIndustry: ${lead.industry}\nInfrastructure: ${lead.infrastructure}\nCountry: ${lead.country}\n\n${lead.message}`;
+    const formatted = `${subject}\n\nName: ${lead.name}\nWork email: ${lead.email}\nOrganization: ${lead.company}\nJob title: ${lead.jobTitle}\nIndustry: ${lead.industry}\nInfrastructure: ${lead.infrastructure}\nCountry: ${lead.country}\n\n${lead.message}\nFacility size: ${lead.facilitySize}\nPreferred timeline: ${lead.pilotTimeline}\nAdditional information: ${lead.additionalInfo}`;
     const delivery = await fetch(
       "https://api.emailjs.com/api/v1.0/email/send",
       {

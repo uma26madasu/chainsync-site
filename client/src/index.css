@@ -753,3 +753,6 @@ textarea:focus-visible {
 .cs-anchor {
   scroll-margin-top: 6rem;
 }
+/* One primary conversion color across light and dark marketing surfaces. */
+.cs-button:not(.secondary), .cs-dark .cs-button:not(.secondary) {background:#0f5a8f;border-color:#0f5a8f;color:#fff;}
+.cs-button:not(.secondary):hover, .cs-dark .cs-button:not(.secondary):hover {background:#12486c;border-color:#12486c;}

@@ -12,7 +12,7 @@ export async function sendInquiry(lead: Lead, send = emailjs.send) {
     general: "Business Inquiry",
   };
   const subject = `${subjects[lead.intent]} from ${lead.company}`;
-  const details = `Inquiry type: ${subjects[lead.intent]}\nJob title: ${lead.jobTitle}\nInfrastructure: ${lead.infrastructure || "Not provided"}\nCountry: ${lead.country || "Not provided"}\n\n${lead.message}`;
+  const details = `Inquiry type: ${subjects[lead.intent]}\nJob title: ${lead.jobTitle}\nInfrastructure: ${lead.infrastructure || "Not provided"}\nCountry: ${lead.country || "Not provided"}\n\n${lead.message}\nFacility size: ${lead.facilitySize}\nPreferred timeline: ${lead.pilotTimeline}\nAdditional information: ${lead.additionalInfo}`;
   await send(
     "service_6mitzhj",
     "template_4579caf",

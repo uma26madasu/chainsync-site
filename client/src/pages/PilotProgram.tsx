@@ -1,48 +1,61 @@
+import { useEffect } from "react";
 import Layout, { Section, CTA } from "@/components/MarketingLayout";
-const steps = [
-  [
-    "Discovery conversation",
-    "Discuss your operational challenge, team, and evaluation goals.",
-  ],
-  [
-    "Infrastructure assessment",
-    "Review monitoring systems, access boundaries, and integration requirements.",
-  ],
-  [
-    "One incident workflow",
-    "Choose a bounded workflow and agree evaluation criteria.",
-  ],
-  [
-    "Authorized read-only integration",
-    "Use only agreed data and permissions. Confirm how access can be revoked.",
-  ],
-  [
-    "Historical incident validation",
-    "Assess workflow behavior using authorized historical or synthetic events.",
-  ],
-  [
-    "Live shadow-mode evaluation",
-    "Observe proposed coordination without replacing existing response procedures.",
-  ],
-  [
-    "Supervised coordination",
-    "Proceed only with explicit organizational approval and human oversight.",
-  ],
-  [
-    "Evaluation and commercial discussion",
-    "Review findings, limitations, and whether a commercial deployment is appropriate.",
-  ],
-];
+import PilotResources from "@/components/PilotResources";
+import { trackConversion } from "@/lib/analytics";
 export default function Pilot() {
+  useEffect(() => trackConversion("pilot_program_visited"), []);
   return (
     <Layout
-      eyebrow="Founding pilot program"
-      title="Help shape incident coordination around real operations."
-      intro="We are seeking founding pilot partners from water utilities and healthcare facilities. Evaluate one workflow with the founding team before discussing a wider deployment."
+      eyebrow="Shadow-mode pilot program"
+      title="Evaluate coordination without replacing your operations."
+      intro="For healthcare facilities and water utilities with an accountable operational sponsor, an agreed incident workflow and authorized access to suitable monitoring events."
     >
-      <Section title="A proposed pilot, with clear approval gates">
+      <Section title="What the pilot evaluates">
+        <p>
+          Evaluate ownership assignment, stakeholder notification,
+          acknowledgement and escalation delays, manual coordination effort, and
+          documentation preparation. Agree measurement definitions before
+          comparing an observed baseline with simulation.
+        </p>
+        <p>
+          Required inputs: a designated pilot lead, approved contact roster, one
+          workflow, an event export or synthetic event set, integration access
+          approval and evidence-handling requirements. Facility scale,
+          source-system capabilities and network restrictions inform scope.
+        </p>
+      </Section>
+      <Section title="The proposed pilot lifecycle">
         <ol className="cs-pilot-steps">
-          {steps.map(([t, b]) => (
+          {[
+            [
+              "Discovery and facility assessment",
+              "Agree the operational problem, sponsor, scope and evaluation criteria.",
+            ],
+            [
+              "Integration and configuration",
+              "Assess BMS/SCADA event export, authentication and adapters. Configure authorized read-only access.",
+            ],
+            [
+              "Shadow-mode monitoring and simulation",
+              "Observe or replay approved events. Record proposed actions without replacing current procedures or controlling critical equipment.",
+            ],
+            [
+              "Incident response comparison",
+              "Separate measured baseline observations from simulated coordination and note failures and limitations.",
+            ],
+            [
+              "Impact report and incident closure pack",
+              "Deliver reviewed evidence, coordination records, operational gaps and recommendations.",
+            ],
+            [
+              "Commercial evaluation",
+              "Review findings, requirements and commercial terms together.",
+            ],
+            [
+              "Production deployment agreement",
+              "Proceed only subject to successful validation and a separate deployment agreement.",
+            ],
+          ].map(([t, b]) => (
             <li className="cs-card" key={t}>
               <h3>{t}</h3>
               <p>{b}</p>
@@ -50,24 +63,15 @@ export default function Pilot() {
           ))}
         </ol>
       </Section>
-      <Section title="Agree the terms before connecting" dark>
-        <p>
-          Pilot scope, duration, commercial terms, data handling, technical
-          requirements, and responsibilities are agreed with each participating
-          organization. There are no guaranteed results.
-        </p>
-        <p>
-          Your emergency procedures and safety-critical control systems remain
-          authoritative. You decide whether to progress beyond each evaluation
-          stage.
+      <Section title="What your organization receives">
+        <PilotResources />
+        <p className="cs-note">
+          These are proposed deliverables. Scope, duration, terms and technical
+          requirements are agreed individually. No fixed implementation timeline
+          or savings is promised.
         </p>
       </Section>
-      <Section title="Bring us one coordination challenge">
-        <p>
-          Tell us who you are and which organization you represent.
-          Infrastructure details and a description of the challenge are optional
-          at this stage.
-        </p>
+      <Section title="Apply with one operational challenge">
         <CTA pilot />
       </Section>
     </Layout>
