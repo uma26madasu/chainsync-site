@@ -1,3 +1,5 @@
+import PilotResources from "@/components/PilotResources";
+import { Link } from "wouter";
 import { useEffect } from "react";
 import Layout, { Section, CTA } from "@/components/MarketingLayout";
 import { trackConversion } from "@/lib/analytics";
@@ -14,6 +16,16 @@ export default function Industry({
       ),
     [healthcare]
   );
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (document.visibilityState === "visible")
+        trackConversion(
+          "industry_page_engaged",
+          healthcare ? "healthcare" : "water"
+        );
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, [healthcare]);
   const scenarios = healthcare
     ? [
         "BMS and environmental monitoring alerts",
@@ -43,6 +55,13 @@ export default function Industry({
           : "Connect agreed monitoring events with the personnel, incident context, and documentation needed to evaluate the next step."
       }
     >
+      <Section title="Who this evaluation is for">
+        <p>
+          {healthcare
+            ? "Facilities directors, biomedical engineering teams, hospital operations leaders, and compliance and risk teams evaluating HVAC/AHU failures, critical equipment alerts, power incidents and water system disruptions."
+            : "Water treatment managers, utility operations directors, SCADA operators and environmental compliance teams investigating water quality readings, pump failures, leaks and treatment process disruptions."}
+        </p>
+      </Section>
       <Section title="Where coordination becomes difficult">
         <p>
           An alert can arrive before the right team has a shared view of the
@@ -113,6 +132,17 @@ export default function Industry({
           Documentation supports your workflows and review process. It does not
           guarantee regulatory compliance.
         </p>
+        <p className="cs-note">
+          Illustrative 2 AM scenario: the monitoring operator confirms the
+          source alert, the on-call engineer acknowledges the incident, and the
+          supervisor reviews ownership and escalation. Any corrective action
+          remains under authorized staff control. Supporting evidence and draft
+          records move to human review before closure.
+        </p>
+        <Link href="/walkthrough" className="cs-button secondary">
+          Explore the incident walkthrough
+        </Link>
+        <PilotResources />
         <CTA pilot />
       </Section>
     </Layout>

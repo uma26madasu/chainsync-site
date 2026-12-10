@@ -13,7 +13,7 @@ export function CTA({ pilot = false }: { pilot?: boolean }) {
           trackConversion(pilot ? "pilot_cta_clicked" : "demo_cta_clicked")
         }
       >
-        {pilot ? "Apply for a Founding Pilot" : "Request a Demo"}
+        {pilot ? "Apply for a Pilot" : "Request a Demo"}
       </Link>
       <Link
         className="cs-button secondary"

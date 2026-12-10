@@ -10,6 +10,7 @@ import { PortalProvider } from "./contexts/PortalContext";
 import { lazy, Suspense, useEffect } from "react";
 import Home from "./pages/Home";
 import { seoPages } from "@shared/seo";
+const PilotDocument = lazy(() => import("./pages/PilotDocument"));
 const About = lazy(() => import("./pages/About"));
 const ScenarioWalkthrough = lazy(() => import("./pages/ScenarioWalkthrough"));
 const UseCases = lazy(() => import("./pages/UseCases"));
@@ -127,6 +128,7 @@ function MarketingRouter() {
           <Route path="/pilot-program" component={PilotProgram} />
           <Route path="/partnerships" component={Partnerships} />
           <Route path="/security" component={Security} />
+          <Route path="/pilot-resources/:id" component={PilotDocument} />
           <Route path="/privacy" component={Privacy} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />

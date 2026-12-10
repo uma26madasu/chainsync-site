@@ -4,6 +4,7 @@ import { trackConversion } from "@/lib/analytics";
 const links = [
   ["/how-it-works", "Platform"],
   ["/use-cases", "Industries"],
+  ["/walkthrough", "Walkthrough"],
   ["/technology", "Integrations"],
   ["/security", "Security"],
   ["/pilot-program", "Pilot Program"],
@@ -82,10 +83,10 @@ export default function Header() {
             ))}
             <Link
               className="cs-button"
-              href="/contact?intent=demo"
-              onClick={() => trackConversion("demo_cta_clicked")}
+              href="/contact?intent=pilot"
+              onClick={() => trackConversion("pilot_cta_clicked")}
             >
-              Request a Demo
+              Apply for a Pilot
             </Link>
           </nav>
         </div>

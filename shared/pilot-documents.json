@@ -1,0 +1,144 @@
+[
+  {
+    "id": "impact-report",
+    "title": "Sample Incident Response Impact Report",
+    "sections": [
+      [
+        "Executive summary",
+        "Illustrative evaluation design for a fictional hospital air handling incident. No customer data or validated performance results. Baseline observations have not been collected. This sample shows how a pilot business case could be presented to senior management."
+      ],
+      [
+        "Facility and incident overview",
+        "Fictional healthcare facility, operational area A. Synthetic AHU failure at 02:00. Facilities supervisor is accountable for review. Scope excludes patient data and clinical decisions."
+      ],
+      [
+        "Existing incident response process",
+        "Proposed baseline study: observe the authorized alarm, call tree, ownership assignment, acknowledgements, escalation and record preparation. No observed measurements are available in this sample."
+      ],
+      [
+        "Simulated ChainSync response",
+        "Replay the same synthetic alarm in shadow mode. Record proposed ownership, notifications, acknowledgement requests, escalation suggestions and document preparation. Existing operational procedures remain authoritative."
+      ],
+      [
+        "Measurement plan",
+        "Time to assign ownership: observed baseline not measured; simulated outcome not measured. Stakeholder notification time: not measured. Acknowledgement and escalation delays: not measured. Manual coordination effort: not measured. Documentation preparation time: not measured. Estimated savings: not calculated. Capture both event timestamps and staff effort; agree clock sources, start/stop definitions, exclusions and sample size before evaluation."
+      ],
+      [
+        "Comparison method",
+        "For each metric, present observed baseline separately from shadow-mode simulation. Report missing acknowledgements, failures and outliers. Estimate potential effort savings only from comparable, reviewed samples; do not interpret simulated timing as validated operational savings."
+      ],
+      [
+        "Operational gaps to investigate",
+        "Unclear after-hours ownership; missing contact details; incomplete acknowledgement records; escalation thresholds that are not documented; fragmented evidence. These are investigation hypotheses, not findings about a customer."
+      ],
+      [
+        "Recommendations and next steps",
+        "Validate the contact roster, approve one workflow, define escalation gates and document evidence requirements. Review results with facility management before considering supervised coordination or commercial deployment. Record limitations and unresolved integration risks."
+      ],
+      [
+        "Human review",
+        "Draft sample, not approved. Pilot lead, facility supervisor and organizational reviewer must verify evidence and sign off. No automatic regulatory filing or compliance guarantee."
+      ]
+    ]
+  },
+  {
+    "id": "healthcare-closure",
+    "title": "Sample Healthcare Facility Incident Closure Pack",
+    "sections": [
+      [
+        "Incident identification",
+        "AHU failure affecting fictional hospital operational area A at 02:00. Synthetic identifier SAMPLE-H01. Entirely illustrative; no customer deployment."
+      ],
+      [
+        "Detection and severity",
+        "BMS air handling unit alarm. Illustrative classification: high operational priority, pending supervisor verification. Classification is not a diagnosis or a regulatory determination."
+      ],
+      [
+        "Incident timeline",
+        "All timestamps below are fictional scenario times, not measured product performance. 02:00 alert received; 02:04 ownership proposed; 02:07 designated stakeholders notified; 02:12 acknowledgement recorded; 02:20 missing backup acknowledgement escalated; 02:35 investigation update; 03:10 corrective action recorded; 03:40 draft resolution; 04:00 closure review requested. Closure remains pending approval."
+      ],
+      [
+        "Assigned stakeholders",
+        "Accountable owner: facilities supervisor / utility operations supervisor. Supporting roles: on-call engineer, monitoring operator, maintenance lead and compliance reviewer. Contact details intentionally omitted."
+      ],
+      [
+        "Notification and acknowledgement records",
+        "Synthetic primary on-call notification at 02:07; acknowledgement at 02:12. Backup acknowledgement missing at 02:20. Delivery receipt and human acknowledgement must be recorded separately in an actual evaluation."
+      ],
+      [
+        "Escalation history",
+        "Unacknowledged backup notification referred to the supervisor at 02:20 under the illustrative escalation plan. All operational decisions require authorized personnel."
+      ],
+      [
+        "Corrective actions",
+        "Authorized staff investigate the source alert, verify measurements, assess the affected operational area and record approved corrective steps. This sample provides no equipment control instructions."
+      ],
+      [
+        "Supporting evidence",
+        "Evidence placeholders: source event payload, monitoring readings, notification receipts, acknowledgement log, maintenance record and supervisor notes. No evidence files are attached; authenticity and retention must be verified during a real pilot."
+      ],
+      [
+        "Resolution status",
+        "Illustrative investigation complete; draft resolution recorded. Incident is not approved for final closure. Outstanding item: supervisor validates corrective-action evidence and any follow-up monitoring."
+      ],
+      [
+        "Human review and approval",
+        "Prepared by: synthetic coordination workflow. Operational reviewer: unassigned. Compliance reviewer: unassigned. Approval date and signature: blank. Final closure requires appropriate human approval."
+      ],
+      [
+        "Reporting considerations",
+        "Review relevant organizational reporting obligations and applicable EPA/SDWA or healthcare accreditation requirements with qualified staff. This pack supports audit preparation and incident documentation; it does not guarantee EPA, SDWA, HIPAA or Joint Commission compliance."
+      ]
+    ]
+  },
+  {
+    "id": "water-closure",
+    "title": "Sample Water Utility Incident Closure Pack",
+    "sections": [
+      [
+        "Incident identification",
+        "Abnormal water quality readings at fictional treatment process point W at 02:00. Synthetic identifier SAMPLE-W01. Entirely illustrative; no customer deployment."
+      ],
+      [
+        "Detection and severity",
+        "SCADA water quality monitoring alert. Illustrative classification: high operational priority, pending supervisor verification. Classification is not a diagnosis or a regulatory determination."
+      ],
+      [
+        "Incident timeline",
+        "All timestamps below are fictional scenario times, not measured product performance. 02:00 alert received; 02:04 ownership proposed; 02:07 designated stakeholders notified; 02:12 acknowledgement recorded; 02:20 missing backup acknowledgement escalated; 02:35 investigation update; 03:10 corrective action recorded; 03:40 draft resolution; 04:00 closure review requested. Closure remains pending approval."
+      ],
+      [
+        "Assigned stakeholders",
+        "Accountable owner: facilities supervisor / utility operations supervisor. Supporting roles: on-call engineer, monitoring operator, maintenance lead and compliance reviewer. Contact details intentionally omitted."
+      ],
+      [
+        "Notification and acknowledgement records",
+        "Synthetic primary on-call notification at 02:07; acknowledgement at 02:12. Backup acknowledgement missing at 02:20. Delivery receipt and human acknowledgement must be recorded separately in an actual evaluation."
+      ],
+      [
+        "Escalation history",
+        "Unacknowledged backup notification referred to the supervisor at 02:20 under the illustrative escalation plan. All operational decisions require authorized personnel."
+      ],
+      [
+        "Corrective actions",
+        "Authorized staff investigate the source alert, verify measurements, assess the affected operational area and record approved corrective steps. This sample provides no equipment control instructions."
+      ],
+      [
+        "Supporting evidence",
+        "Evidence placeholders: source event payload, monitoring readings, notification receipts, acknowledgement log, maintenance record and supervisor notes. No evidence files are attached; authenticity and retention must be verified during a real pilot."
+      ],
+      [
+        "Resolution status",
+        "Illustrative investigation complete; draft resolution recorded. Incident is not approved for final closure. Outstanding item: supervisor validates corrective-action evidence and any follow-up monitoring."
+      ],
+      [
+        "Human review and approval",
+        "Prepared by: synthetic coordination workflow. Operational reviewer: unassigned. Compliance reviewer: unassigned. Approval date and signature: blank. Final closure requires appropriate human approval."
+      ],
+      [
+        "Reporting considerations",
+        "Review relevant organizational reporting obligations and applicable EPA/SDWA or healthcare accreditation requirements with qualified staff. This pack supports audit preparation and incident documentation; it does not guarantee EPA, SDWA, HIPAA or Joint Commission compliance."
+      ]
+    ]
+  }
+]
