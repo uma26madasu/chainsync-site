@@ -1,3 +1,4 @@
+import HeroArchitecture from "@/components/HeroArchitecture";
 import PilotResources from "@/components/PilotResources";
 import { trackConversion } from "@/lib/analytics";
 import Header from "@/components/Header";
@@ -36,37 +37,7 @@ export default function Home() {
               Explore Integration Partnerships
             </Link>
           </div>
-          <div
-            className="cs-architecture"
-            aria-label="Proposed integration architecture"
-          >
-            <p className="cs-eyebrow">Built around your existing systems</p>
-            <div className="cs-system-row">
-              <span>SCADA</span>
-              <span>BMS</span>
-              <span>Monitoring APIs</span>
-            </div>
-            <div className="cs-connector" aria-hidden="true" />
-            <div className="cs-engine">
-              <img src="/logo-icon.png" alt="" width="42" height="42" />
-              <h2>ChainSync</h2>
-              <p>
-                Analyze incidents
-                <br />
-                Coordinate the response
-                <br />
-                Track progress
-              </p>
-            </div>
-            <div className="cs-connector" aria-hidden="true" />
-            <div className="cs-system-row">
-              <span>Response teams</span>
-              <span>Incident documentation</span>
-            </div>
-            <p className="cs-note">
-              Architecture illustration, not a product screenshot.
-            </p>
-          </div>
+          <HeroArchitecture />
         </section>
         <Section title="Keep detection. Improve the handoff.">
           <div className="cs-grid three">
