@@ -15,6 +15,7 @@ export default function Header() {
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   useEffect(() => setOpen(false), [location]);
+  useEffect(()=>{const viewport=window.matchMedia("(min-width:901px)");const close=()=>{if(viewport.matches)setOpen(false)};viewport.addEventListener("change",close);return()=>viewport.removeEventListener("change",close)},[]);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => {
