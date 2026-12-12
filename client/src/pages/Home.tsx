@@ -1,3 +1,4 @@
+import { articles } from "@/lib/articles";
 import HeroArchitecture from "@/components/HeroArchitecture";
 import PilotResources from "@/components/PilotResources";
 import { trackConversion } from "@/lib/analytics";
@@ -167,6 +168,35 @@ export default function Home() {
         </Section>
         <Section title="Apply for a shadow-mode pilot">
           <CTA pilot />
+        </Section>
+        <Section title="From the founder">
+          <p>
+            Explore the thinking behind ChainSync’s architecture, coordination
+            agents and product direction.
+          </p>
+          <div className="cs-grid three">
+            {articles.slice(-3).map(article => (
+              <article className="cs-card" key={article.url}>
+                <h3>{article.title}</h3>
+                <a
+                  className="cs-text-link"
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Read on Medium
+                </a>
+              </article>
+            ))}
+          </div>
+          <div className="cta-row">
+            <Link className="cs-button secondary" href="/insights">
+              View all Insights
+            </Link>
+            <Link className="cs-button secondary" href="/roadmaps">
+              Explore the Roadmap
+            </Link>
+          </div>
         </Section>
       </main>
       <Footer />
