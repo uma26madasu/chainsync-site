@@ -1,3 +1,4 @@
+import Lifecycle from "./Lifecycle";
 import { useState } from "react";
 import {
   BrainCircuit,
@@ -115,6 +116,10 @@ export default function HeroArchitecture() {
         <h2>{layer.title}</h2>
         <p>{layer.text}</p>
       </div>
+      <details className="cs-full-flow">
+        <summary>Explore the complete incident coordination flow</summary>
+        <Lifecycle />
+      </details>
       <p className="cs-schematic-disclaimer">
         Architecture illustration. No live incident data or product interface.
       </p>
