@@ -1,3 +1,4 @@
+import useIncidentSequence from "@/hooks/useIncidentSequence";
 import PilotViews from "@/components/PilotViews";
 import { trackConversion } from "@/lib/analytics";
 import { useState, useEffect, useCallback } from "react";
@@ -479,8 +480,13 @@ const phaseColors: Record<
 
 function ScenarioWalkthroughContent() {
   const [vertical, setVertical] = useState("water");
-  const [currentPhase, setCurrentPhase] = useState(-1);
-  const [, setIsPlaying] = useState(false);
+  const {
+    step: currentPhase,
+    setStep: setCurrentPhase,
+    playing: isPlaying,
+    setIsPlaying,
+    ref: sequenceRef,
+  } = useIncidentSequence(-1);
   const [showLog, setShowLog] = useState(false);
 
   const scenario = vertical === "water" ? WATER_SCENARIO : HEALTHCARE_SCENARIO;
@@ -497,11 +503,13 @@ function ScenarioWalkthroughContent() {
   }, []);
 
   const nextPhase = useCallback(() => {
+    setIsPlaying(false);
     if (currentPhase < 6) setCurrentPhase(p => p + 1);
     else setIsPlaying(false);
   }, [currentPhase]);
 
   const prevPhase = useCallback(() => {
+    setIsPlaying(false);
     if (currentPhase > 0) setCurrentPhase(p => p - 1);
   }, [currentPhase]);
 
@@ -517,6 +525,8 @@ function ScenarioWalkthroughContent() {
 
   return (
     <div
+      className="cs-walkthrough-motion"
+      data-phase={currentPhase}
       style={{
         maxWidth: 900,
         margin: "0 auto",
@@ -524,6 +534,21 @@ function ScenarioWalkthroughContent() {
         padding: "0 16px",
       }}
     >
+      <div ref={sequenceRef} className="cs-walkthrough-controls">
+        <p>
+          Illustrative playback. Animation timing is not product performance.
+        </p>
+        {currentPhase >= 0 && (
+          <button
+            type="button"
+            className="cs-button secondary"
+            aria-pressed={isPlaying}
+            onClick={() => setIsPlaying(!isPlaying)}
+          >
+            {isPlaying ? "Pause walkthrough" : "Play walkthrough"}
+          </button>
+        )}
+      </div>
       {/* Header */}
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <div
@@ -558,8 +583,8 @@ function ScenarioWalkthroughContent() {
             marginRight: "auto",
           }}
         >
-          Watch a real incident flow through ChainSync, from the first sensor
-          alert to a documented, audit-ready resolution.
+          Follow an illustrative incident flow through ChainSync, from the first
+          sensor alert to a documented, audit-ready resolution.
         </p>
       </div>
 
@@ -720,7 +745,7 @@ function ScenarioWalkthroughContent() {
 
       {/* Active Phase */}
       {phase && colors && (
-        <div style={{ animation: "fadeIn 0.25s ease-out" }}>
+        <div key={currentPhase} className="cs-phase-transition">
           {/* Phase Header */}
           <div
             style={{
