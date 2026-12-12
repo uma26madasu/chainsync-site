@@ -1,0 +1,165 @@
+.cs-journal-feature {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  max-width: 1216px;
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+  padding: 0;
+  border: 1px solid #b9d1dc;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.cs-journal-feature-copy {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.cs-journal-feature h2 {
+  font-size: clamp(1.8rem, 3.3vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  color: #102a43;
+  text-wrap: balance;
+  max-width: 22ch;
+}
+.cs-journal-feature h2 a {
+  text-decoration: none;
+}
+.cs-journal-feature h2 a:hover,
+.cs-journal-entry h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.cs-journal-feature-copy > p:not(.cs-eyebrow) {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #475569;
+  margin: 1.5rem 0;
+  max-width: 48ch;
+}
+.cs-journal-feature-aside {
+  padding: 2.5rem;
+  background: #e0eff2;
+  border-left: 1px solid #b9d1dc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  color: #274b5d;
+}
+.cs-journal-motif {
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  font-weight: 550;
+  color: #1b5966;
+}
+.cs-journal-feature-aside > span {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  max-width: 27ch;
+}
+.cs-journal-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+.cs-journal-intro > span {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: #475569;
+  padding-top: 0.25rem;
+}
+.cs-journal .cs-journal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+}
+.cs-journal-entry {
+  border-top: 1px solid #bdd3dd;
+  padding: 1.8rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cs-journal-entry .cs-eyebrow {
+  font-size: 0.8125rem;
+  margin-bottom: 0.85rem;
+  color: #246677;
+}
+.cs-journal-entry h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  color: #102a43;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+.cs-journal-entry h3 a {
+  display: block;
+}
+.cs-journal .cs-journal-focus {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 1.25rem;
+}
+.cs-journal-focus > span {
+  display: block;
+  font-size: 0.8125rem;
+  color: #526b7b;
+  margin-bottom: 0.25rem;
+}
+.cs-journal-source {
+  font-size: 0.8125rem;
+  color: #526b7b;
+  margin-top: auto;
+}
+.cs-journal-context {
+  border-top: 1px solid #bdd3dd;
+  padding-top: 1.5rem;
+}
+@media (max-width: 1250px) {
+  .cs-journal-feature {
+    width: calc(100% - 3rem);
+  }
+}
+@media (max-width: 700px) {
+  .cs-journal-feature {
+    grid-template-columns: 1fr;
+    width: calc(100% - 2rem);
+    margin-bottom: 2rem;
+  }
+  .cs-journal-feature-aside {
+    border-left: 0;
+    border-top: 1px solid #b9d1dc;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  .cs-journal-motif {
+    font-size: 1.6rem;
+  }
+  .cs-journal-motif br {
+    display: none;
+  }
+  .cs-journal-feature-aside > span {
+    max-width: none;
+  }
+  .cs-journal .cs-journal-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-journal-intro {
+    flex-direction: column;
+    gap: 0;
+  }
+  .cs-journal-intro > span {
+    padding: 0 0 1rem;
+  }
+  .cs-journal-entry {
+    padding: 1.5rem 0;
+  }
+}
