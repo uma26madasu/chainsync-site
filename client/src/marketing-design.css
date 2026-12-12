@@ -197,6 +197,9 @@
   color: #c5d8e2;
 }
 .cs-hero-shell {
+  --cs-hero-heading: #f8fafc;
+  --cs-hero-description: #c2d3df;
+  --cs-hero-accent: #a7dcd7;
   position: relative;
   background: #0b2330;
   color: #f3f9fa;
@@ -215,11 +218,19 @@
   z-index: -1;
 }
 .cs-home-hero {
+  --cs-hero-heading: #102a43;
+  --cs-hero-description: #475569;
+  --cs-hero-accent: #176f76;
   grid-template-columns: 1.08fr 1fr;
   gap: 3.5rem;
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
   align-items: center;
+}
+.cs-hero-shell .cs-home-hero {
+  --cs-hero-heading: #f8fafc;
+  --cs-hero-description: #c2d3df;
+  --cs-hero-accent: #a7dcd7;
 }
 .cs-hero-copy {
   animation: cs-enter 0.55s ease both;
@@ -243,15 +254,15 @@
   letter-spacing: -0.058em;
   font-weight: 650;
   line-height: 1.12;
-  color: #f5fafc;
+  color: var(--cs-hero-heading);
 }
 .cs-home-hero h1 > span {
   display: block;
-  color: #a7dcd7;
+  color: var(--cs-hero-accent);
   margin-top: 0.2rem;
 }
 .cs-home-hero .cs-intro {
-  color: #c2d3df;
+  color: var(--cs-hero-description);
   font-size: 1.0625rem;
   line-height: 1.85;
   max-width: 49ch;
@@ -313,6 +324,7 @@
   text-underline-offset: 0.3em;
 }
 .cs-schematic {
+  color: #f8fafc;
   position: relative;
   border: 1px solid #4d7b8b;
   background: #102d3b;
@@ -766,7 +778,7 @@
 }
 @keyframes cs-enter {
   from {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(12px);
   }
   to {
@@ -1026,5 +1038,86 @@
 }
 
 /* Preserve the live pilot conversion button color on every surface. */
-.cs-button:not(.secondary),.cs-dark .cs-button:not(.secondary){background:#0f5a8f;border-color:#0f5a8f;color:white;}
-.cs-button:not(.secondary):hover{background:#12486c;border-color:#12486c;}
+.cs-button:not(.secondary),
+.cs-dark .cs-button:not(.secondary) {
+  background: #0f5a8f;
+  border-color: #0f5a8f;
+  color: white;
+}
+.cs-button:not(.secondary):hover {
+  background: #12486c;
+  border-color: #12486c;
+}
+/* Bounded explanatory motion. No essential text starts transparent. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-home-hero.cs-in-view > div:first-child > h1 {
+    animation: cs-readable-enter 0.55s ease both;
+  }
+  .cs-home-hero.cs-in-view .cs-intro {
+    animation: cs-readable-enter 0.55s 0.08s ease both;
+  }
+  .cs-home-hero.cs-in-view .cta-row {
+    animation: cs-readable-enter 0.55s 0.16s ease both;
+  }
+  .cs-schematic.cs-in-view .cs-schematic-route span {
+    animation: cs-signal 1.3s ease-in-out 2;
+  }
+  .cs-schematic.cs-in-view .cs-core-node {
+    animation: cs-node 2.6s ease 1;
+  }
+  .cs-schematic.cs-in-view .cs-output-nodes {
+    animation: cs-node 2.6s 0.3s ease 1;
+  }
+  .cs-schematic-detail {
+    animation: cs-readable-enter 0.22s ease;
+  }
+  .cs-lifecycle.cs-in-view li {
+    animation: cs-readable-enter 0.45s ease both;
+  }
+  .cs-lifecycle.cs-in-view li:nth-child(2n) {
+    animation-delay: 0.1s;
+  }
+  .cs-lifecycle.cs-in-view li:nth-child(3n) {
+    animation-delay: 0.2s;
+  }
+  .cs-section.cs-in-view .cs-card {
+    animation: cs-readable-enter 0.4s ease both;
+  }
+  .cs-schematic:not(.cs-in-view) *,
+  .cs-lifecycle:not(.cs-in-view) * {
+    animation-play-state: paused;
+  }
+}
+@keyframes cs-readable-enter {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes cs-signal {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(10px);
+  }
+}
+@keyframes cs-node {
+  0%,
+  100% {
+    outline: 1px solid transparent;
+  }
+  45% {
+    outline: 1px solid #a7dcd7;
+    outline-offset: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-in-view *,
+  .cs-schematic-detail {
+    animation: none !important;
+    transition: none !important;
+  }
+}
