@@ -1,3 +1,4 @@
+import MarketingMotion from "./components/MarketingMotion";
 import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -154,6 +155,7 @@ function App() {
           <MotionConfig reducedMotion="user">
             <Toaster />
             <RouteMetadata />
+            <MarketingMotion />
             <Suspense
               fallback={
                 <div role="status" className="container py-12">
